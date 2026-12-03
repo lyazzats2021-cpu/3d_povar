@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f7f4ef">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23783b4a'/%3E%3Cpath d='m6 12 10-5 10 5-10 5ZM6 16l10 5 10-5M6 20l10 5 10-5' fill='none' stroke='%23fff8f4' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E">
+    <title>Части туши баранины · Лаборатория питания</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#part-panel">Перейти к списку частей</a>
+    <header class="top-line">
+      <div class="shell top-content">
+        <a class="brand" href="./index.html" aria-label="Лаборатория питания, начало">
+          <span class="brand-icon" data-icon="layers"></span>
+          <span>Лаборатория питания</span>
+        </a>
+        <button id="help-button" class="quiet help-button" type="button">
+          <span data-icon="help"></span> Управление
+        </button>
+      </div>
+    </header>
+    <main class="shell">
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">Организация питания</p>
+        <h1 id="page-title">Части туши баранины</h1>
+        <p class="subtitle">Рассмотрите тушу со всех сторон и научитесь находить шесть отрубов.</p>
+      </section>
+      <div class="mode-switch" role="group" aria-label="Учебный режим">
+        <button id="study-mode" type="button" aria-pressed="true"><span data-icon="book"></span> Изучение</button>
+        <button id="quiz-mode" type="button" aria-pressed="false"><span data-icon="checklist"></span> Проверка знаний</button>
+      </div>
+      <div class="workspace">
+        <section id="model-panel" class="viewer card" aria-labelledby="viewer-title">
+          <div class="viewer-header">
+            <h2 id="viewer-title">Модель туши</h2>
+            <div id="quiz-prompt" class="quiz-prompt" hidden>
+              <div>
+                <p class="question-lead">Найдите этот отруб</p>
+                <h2 id="question" tabindex="-1"></h2>
+              </div>
+              <div class="quiz-progress">
+                <span id="question-number"></span>
+                <progress id="quiz-progress-bar" aria-label="Отвечено вопросов"></progress>
+              </div>
+            </div>
+            <div id="view-switch" class="segmented" role="group" aria-label="Вид модели">
+              <button id="whole-view" type="button" aria-pressed="true">Общий вид</button>
+              <button id="part-view" type="button" aria-pressed="false">Отдельная часть</button>
+            </div>
+          </div>
+          <div class="stage">
+            <div id="viewport" class="viewport" aria-hidden="true"></div>
+            <div id="fallback" class="fallback" hidden></div>
+            <button id="labels-toggle" class="quiet labels-toggle" type="button" aria-pressed="false"><span data-icon="tag"></span> Подписи</button>
+            <div id="camera-tools" class="camera-tools" role="group" aria-label="Управление моделью">
+              <button type="button" id="rotate-left" aria-label="Повернуть влево" title="Повернуть влево"><span data-icon="left"></span></button>
+              <button type="button" id="rotate-right" aria-label="Повернуть вправо" title="Повернуть вправо"><span data-icon="right"></span></button>
+              <span class="separator" aria-hidden="true"></span>
+              <button type="button" id="zoom-out" aria-label="Отдалить" title="Отдалить"><span data-icon="minus"></span></button>
+              <button type="button" id="zoom-in" aria-label="Приблизить" title="Приблизить"><span data-icon="plus"></span></button>
+              <span class="separator" aria-hidden="true"></span>
+              <button type="button" id="reset-view" aria-label="Вернуть исходный ракурс" title="Вернуть исходный ракурс"><span data-icon="reset"></span></button>
+            </div>
+          </div>
+          <div id="viewer-hint" class="viewer-hint"><span data-icon="pointer"></span> Перетащите для вращения. Колесо или щипок меняют масштаб.</div>
+        </section>
+        <section id="part-panel" class="part-panel card" tabindex="-1" aria-labelledby="panel-title">
+          <div id="study-panel">
+            <div class="panel-heading">
+              <h2 id="panel-title">Части туши</h2>
+              <span id="part-count" class="count"></span>
+            </div>
+            <ul id="study-list" class="parts-list"></ul>
+            <div id="part-card" class="part-card" role="status" aria-live="polite">
+              <p>Выберите отруб на модели или в списке.</p>
+            </div>
+          </div>
+          <div id="quiz-panel" hidden>
+            <h2 id="quiz-title" tabindex="-1">Проверка знаний</h2>
+            <div id="quiz-content"></div>
+          </div>
+        </section>
+      </div>
+      <aside class="schema-note" aria-labelledby="schema-title">
+        <span class="note-icon" data-icon="info"></span>
+        <div>
+          <h2 id="schema-title">Учебная схема</h2>
+          <p>Границы отрубов показаны условно. Сверка с чертежом ГОСТ 7596‑81 пока не выполнена.</p>
+        </div>
+      </aside>
+    </main>
+    <dialog id="help">
+      <div class="dialog-heading"><h2>Управление</h2><button id="close-help" class="quiet" type="button" aria-label="Закрыть"><span data-icon="close"></span></button></div>
+      <ul>
+        <li>Мышью или одним пальцем перетащите модель, чтобы её повернуть. Колесо мыши или щипок двумя пальцами меняют масштаб.</li>
+        <li>Коснитесь отруба или щёлкните по нему, чтобы выбрать. В списке используйте Tab, затем Enter или пробел.</li>
+        <li>Кнопки под моделью поворачивают её, приближают, отдаляют и возвращают исходный ракурс.</li>
+        <li>В проверке можно ответить через список положений отрубов. После ответа прочитайте пояснение и перейдите к следующему вопросу.</li>
+      </ul>
+    </dialog>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
